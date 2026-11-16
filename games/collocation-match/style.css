@@ -1,0 +1,1590 @@
+/* ============================================
+   The Word Alchemist — Collocation Match Styles
+   Mobile-first, workshop theme, pure CSS animations.
+   Prefix: cm-
+   ============================================ */
+
+/* --- Reset & Base --- */
+.cm-game * { box-sizing: border-box; margin: 0; padding: 0; }
+
+.cm-game {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0;
+    color: #FFF8F0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    position: relative;
+    overflow-x: hidden;
+    background: #3D2B1F;
+}
+
+/* --- Hide shell placeholder content --- */
+.cm-active .game-placeholder { display: none !important; }
+.cm-active .game-header { display: none !important; }
+.cm-active .timer-bar-container { display: none !important; }
+.cm-active .game-area { padding: 0; background: #3D2B1F; }
+.cm-active .student-body { background: #3D2B1F; }
+
+/* --- Header Bar --- */
+.cm-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    position: sticky;
+    top: 0;
+    background: rgba(61, 43, 31, 0.95);
+    z-index: 50;
+    border-bottom: 1px solid rgba(255,248,240,0.1);
+    gap: 8px;
+}
+.cm-header-score {
+    font-weight: 700;
+    font-size: 15px;
+    color: #F5C542;
+}
+.cm-header-chapter {
+    font-size: 12px;
+    color: #C9A84C;
+    text-align: center;
+    flex: 1;
+}
+.cm-header-elapsed {
+    font-size: 13px;
+    color: rgba(255,248,240,0.6);
+}
+.cm-header-streak {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #E8725A;
+    opacity: 0;
+    transition: opacity 0.3s;
+    min-width: 36px;
+}
+.cm-header-streak.visible { opacity: 1; }
+.cm-sound-toggle {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px;
+    min-height: 36px;
+    min-width: 36px;
+}
+
+/* --- Screens --- */
+.cm-screen {
+    padding: 12px;
+    min-height: calc(100vh - 44px);
+    min-height: calc(100dvh - 44px);
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Chapter Intro --- */
+.cm-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex: 1;
+    padding: 24px 16px;
+    animation: cm-fadeIn 0.5s ease;
+}
+.cm-intro-chapter {
+    font-size: 13px;
+    color: #C9A84C;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+.cm-intro-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #F5C542;
+    margin-bottom: 16px;
+}
+.cm-intro-scroll {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px;
+    padding: 20px 16px;
+    margin: 16px 0 24px;
+    max-width: 340px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: rgba(255,248,240,0.8);
+    font-style: italic;
+}
+.cm-intro-count {
+    font-size: 14px;
+    color: rgba(255,248,240,0.5);
+    margin-bottom: 24px;
+}
+
+/* --- Buttons --- */
+.cm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+.cm-btn:active { transform: scale(0.96); }
+.cm-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+.cm-btn-primary {
+    background: #1B3A5C;
+    color: #FFF8F0;
+}
+.cm-btn-gold {
+    background: linear-gradient(135deg, #F5C542, #C9A84C);
+    color: #3D2B1F;
+}
+/* REV-6: ghost variant used for secondary actions (e.g. Skip to Master's) */
+.cm-btn-ghost {
+    background: transparent;
+    color: rgba(255,248,240,0.7);
+    border: 1px solid rgba(201,168,76,0.35);
+    font-weight: 500;
+}
+.cm-btn-ghost:active { transform: scale(0.97); }
+
+/* --- Workshop View --- */
+.cm-workshop {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+}
+
+/* Shelves */
+.cm-shelf {
+    padding: 6px 0;
+}
+.cm-shelf-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,248,240,0.4);
+    margin-bottom: 6px;
+    padding-left: 4px;
+}
+.cm-shelf-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+/* Ingredient items */
+.cm-ingredient {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.3s;
+    -webkit-tap-highlight-color: transparent;
+    text-align: center;
+    line-height: 1.2;
+    position: relative;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.cm-ingredient:active { transform: scale(0.96); }
+.cm-ingredient.cm-matched {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.8);
+    transition: opacity 0.4s, transform 0.4s;
+}
+
+/* Base word bottles (teal) */
+.cm-base {
+    background: linear-gradient(135deg, #2A7F8E, #237080);
+    color: #FFF8F0;
+    box-shadow: 0 2px 8px rgba(42,127,142,0.3);
+}
+.cm-base.cm-selected {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 3px #F5C542, 0 4px 16px rgba(245,197,66,0.4);
+}
+
+/* Partner pouches (amber) */
+.cm-partner {
+    background: linear-gradient(135deg, #D4845A, #C07048);
+    color: #FFF8F0;
+    box-shadow: 0 2px 8px rgba(212,132,90,0.3);
+}
+.cm-partner.cm-selected {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 3px #F5C542, 0 4px 16px rgba(245,197,66,0.4);
+}
+
+/* Hint shimmer */
+.cm-hint-shimmer {
+    animation: cm-shimmer 1s ease-in-out 2;
+}
+@keyframes cm-shimmer {
+    0%, 100% { box-shadow: 0 2px 8px rgba(212,132,90,0.3); }
+    50% { box-shadow: 0 0 12px 4px rgba(255,215,0,0.5); }
+}
+
+/* --- Cauldron Area --- */
+.cm-cauldron-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0;
+    position: relative;
+}
+.cm-cauldron-wrap {
+    position: relative;
+    width: 160px;
+    height: 120px;
+}
+.cm-cauldron-svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Brew button */
+.cm-brew-btn {
+    min-height: 48px;
+    padding: 10px 32px;
+    border: none;
+    border-radius: 24px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(135deg, #F5C542, #C9A84C);
+    color: #3D2B1F;
+    margin-top: 8px;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.2s, transform 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+.cm-brew-btn.cm-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+.cm-brew-btn:active { transform: scale(0.95); }
+.cm-brew-btn:disabled { opacity: 0.4; cursor: default; }
+
+/* --- Feedback Banner --- */
+.cm-feedback {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px;
+    text-align: center;
+    z-index: 100;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+.cm-feedback.cm-show { transform: translateY(0); pointer-events: none; }
+.cm-feedback-correct {
+    background: linear-gradient(0deg, rgba(245,197,66,0.95), rgba(201,168,76,0.95));
+    color: #3D2B1F;
+}
+.cm-feedback-wrong {
+    background: linear-gradient(0deg, rgba(168,155,181,0.95), rgba(139,158,130,0.85));
+    color: #3D2B1F;
+    /* REV-5: the wrong panel now carries flavour + collocation + example,
+       so give it a bit more vertical room and consistent padding so the
+       slide-in doesn't jump between the short and long variants. */
+    padding: 14px 16px 18px;
+    min-height: 64px;
+}
+.cm-feedback-wrong .cm-feedback-msg { margin-bottom: 4px; }
+.cm-feedback-wrong .cm-feedback-collocation { margin-top: 6px; }
+.cm-feedback-wrong .cm-feedback-example b { color: #3D2B1F; }
+.cm-feedback-collocation {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.cm-feedback-example {
+    font-size: 14px;
+    font-style: italic;
+    opacity: 0.85;
+}
+.cm-feedback-msg {
+    font-size: 15px;
+    font-weight: 600;
+}
+.cm-feedback-points {
+    font-size: 13px;
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+/* --- Score Popup --- */
+.cm-score-popup {
+    position: absolute;
+    font-size: 18px;
+    font-weight: 700;
+    color: #F5C542;
+    pointer-events: none;
+    animation: cm-floatUp 0.8s ease forwards;
+    z-index: 60;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+@keyframes cm-floatUp {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-40px); }
+}
+
+/* --- Potion Cabinet --- */
+.cm-cabinet {
+    padding: 8px 0;
+}
+.cm-cabinet-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,248,240,0.4);
+    margin-bottom: 6px;
+    text-align: center;
+}
+.cm-cabinet-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+}
+.cm-cabinet-slot {
+    width: 28px;
+    height: 36px;
+    border-radius: 4px;
+    border: 1px dashed rgba(255,248,240,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cm-cabinet-slot.cm-filled {
+    border-style: solid;
+    border-color: transparent;
+    animation: cm-bottleFill 0.4s ease;
+}
+@keyframes cm-bottleFill {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+.cm-cabinet-bottle {
+    width: 18px;
+    height: 28px;
+}
+
+/* --- Smoke Puff (wrong answer) --- */
+.cm-smoke {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168,155,181,0.6), transparent);
+    pointer-events: none;
+    animation: cm-smokePuff 0.6s ease forwards;
+}
+@keyframes cm-smokePuff {
+    0% { opacity: 1; transform: scale(0.5); }
+    100% { opacity: 0; transform: scale(2); }
+}
+
+/* --- Brewing Animation --- */
+.cm-fly-to-cauldron {
+    position: fixed;
+    z-index: 200;
+    pointer-events: none;
+    animation: cm-arcDown 0.5s ease-in forwards;
+}
+@keyframes cm-arcDown {
+    0% { opacity: 1; transform: scale(1); }
+    50% { transform: scale(0.7) translateY(20px); }
+    100% { opacity: 0; transform: scale(0.3) translateY(60px); }
+}
+
+/* --- Cauldron Glow --- */
+.cm-cauldron-glow {
+    animation: cm-cauldronGlow 0.8s ease;
+}
+@keyframes cm-cauldronGlow {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(1.8) drop-shadow(0 0 12px #F5C542); }
+    100% { filter: brightness(1); }
+}
+
+/* --- Potion Rise --- */
+.cm-potion-rise {
+    position: absolute;
+    animation: cm-potionRise 0.6s ease forwards;
+    pointer-events: none;
+    z-index: 80;
+}
+@keyframes cm-potionRise {
+    0% { opacity: 0; transform: scale(0) translateY(20px); }
+    60% { opacity: 1; transform: scale(1.2) translateY(-10px); }
+    100% { opacity: 1; transform: scale(1) translateY(-30px); }
+}
+
+/* --- Chapter Complete --- */
+.cm-chapter-complete {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex: 1;
+    padding: 20px 16px;
+    animation: cm-fadeIn 0.5s ease;
+}
+.cm-complete-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #F5C542;
+    margin-bottom: 16px;
+}
+.cm-stars {
+    font-size: 36px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 8px;
+}
+.cm-star { transition: transform 0.3s; }
+.cm-star.cm-filled { animation: cm-starPulse 0.3s ease; }
+@keyframes cm-starPulse {
+    0% { transform: scale(0.5); }
+    60% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+.cm-complete-stats {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 16px 0;
+}
+.cm-complete-stat {
+    text-align: center;
+    flex: 1;
+    min-width: 70px;
+}
+.cm-complete-stat-value {
+    font-size: 22px;
+    font-weight: 700;
+}
+.cm-complete-stat-label {
+    font-size: 11px;
+    color: rgba(255,248,240,0.5);
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+.cm-bonus-line {
+    font-size: 14px;
+    color: #F5C542;
+    margin: 4px 0;
+    font-weight: 600;
+}
+.cm-upgrade-notice {
+    margin: 16px 0;
+    padding: 12px 16px;
+    background: rgba(245,197,66,0.1);
+    border: 1px solid rgba(245,197,66,0.3);
+    border-radius: 8px;
+    font-size: 14px;
+    color: #F5C542;
+}
+
+/* --- Cauldron Upgrades (cosmetic) --- */
+.cm-cauldron-upgrade-1 .cm-cauldron-body { stroke: #CD7F32; stroke-width: 3; }
+.cm-cauldron-upgrade-2 .cm-cauldron-bubble { fill: #4A90D9; }
+.cm-cauldron-upgrade-3 .cm-cauldron-stirrer { opacity: 1; }
+.cm-cauldron-upgrade-4 .cm-cauldron-body { filter: drop-shadow(0 0 6px rgba(255,215,0,0.4)); }
+.cm-cauldron-upgrade-5 .cm-cauldron-bubble { animation: cm-rainbowBubble 2s linear infinite; }
+@keyframes cm-rainbowBubble {
+    0% { fill: #E8725A; }
+    20% { fill: #F5C542; }
+    40% { fill: #4A90D9; }
+    60% { fill: #9B59B6; }
+    80% { fill: #2A7F8E; }
+    100% { fill: #E8725A; }
+}
+
+/* --- Game Complete / Recipe Book --- */
+.cm-end {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px 12px;
+    animation: cm-fadeIn 0.5s ease;
+}
+.cm-end-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #F5C542;
+    margin-bottom: 4px;
+}
+.cm-end-subtitle {
+    font-size: 15px;
+    color: rgba(255,248,240,0.6);
+    margin-bottom: 16px;
+}
+.cm-end-rank {
+    font-size: 20px;
+    font-weight: 700;
+    color: #C9A84C;
+    margin-bottom: 8px;
+}
+.cm-end-stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 16px 0;
+    width: 100%;
+}
+.cm-end-stat {
+    text-align: center;
+    flex: 1;
+    min-width: 60px;
+}
+.cm-end-stat-value {
+    font-size: 20px;
+    font-weight: 700;
+}
+.cm-end-stat-label {
+    font-size: 10px;
+    color: rgba(255,248,240,0.5);
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+/* Recipe Book */
+.cm-recipe-book {
+    width: 100%;
+    margin-top: 16px;
+    text-align: left;
+}
+.cm-recipe-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #C9A84C;
+    text-align: center;
+    margin-bottom: 12px;
+}
+.cm-recipe-item {
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: rgba(255,248,240,0.06);
+    border-radius: 8px;
+    border-left: 3px solid;
+}
+.cm-recipe-collocation {
+    font-size: 15px;
+    font-weight: 700;
+    color: #FFF8F0;
+}
+.cm-recipe-example {
+    font-size: 13px;
+    color: rgba(255,248,240,0.6);
+    font-style: italic;
+    margin-top: 3px;
+}
+
+/* --- Chapter 5 Variants --- */
+
+/* Triple Threat */
+.cm-triple {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+.cm-triple-title {
+    font-size: 14px;
+    color: #C9A84C;
+    font-weight: 600;
+    text-align: center;
+}
+.cm-triple-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+.cm-triple-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+}
+.cm-triple-base {
+    min-width: 90px;
+    text-align: center;
+    padding: 10px 12px;
+    background: linear-gradient(135deg, #2A7F8E, #237080);
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+.cm-triple-arrow {
+    color: rgba(255,248,240,0.3);
+    font-size: 16px;
+}
+.cm-triple-partner-slot {
+    min-width: 110px;
+    min-height: 44px;
+    border: 2px dashed rgba(255,248,240,0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    padding: 8px;
+    text-align: center;
+}
+.cm-triple-partner-slot.cm-assigned {
+    border-style: solid;
+    border-color: #D4845A;
+    background: rgba(212,132,90,0.2);
+}
+.cm-triple-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 8px;
+}
+.cm-triple-option {
+    padding: 10px 14px;
+    background: linear-gradient(135deg, #D4845A, #C07048);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    transition: opacity 0.2s, transform 0.15s;
+    -webkit-tap-highlight-color: transparent;
+}
+.cm-triple-option:active { transform: scale(0.95); }
+.cm-triple-option.cm-used { opacity: 0.3; pointer-events: none; }
+
+/* Reverse Brew */
+.cm-reverse {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 16px;
+    text-align: center;
+}
+.cm-reverse-title {
+    font-size: 14px;
+    color: #C9A84C;
+    font-weight: 600;
+}
+.cm-reverse-sentence {
+    font-size: 17px;
+    line-height: 1.6;
+    padding: 16px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px;
+    max-width: 360px;
+}
+.cm-reverse-blank {
+    display: inline-block;
+    min-width: 100px;
+    border-bottom: 2px dashed #F5C542;
+    padding: 2px 8px;
+    color: #F5C542;
+    font-weight: 700;
+}
+
+/* Speed Forge */
+.cm-speed {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    gap: 16px;
+}
+.cm-speed-title {
+    font-size: 14px;
+    color: #C9A84C;
+    font-weight: 600;
+    text-align: center;
+}
+.cm-speed-timer {
+    font-size: 32px;
+    font-weight: 700;
+    color: #F5C542;
+    min-width: 60px;
+    text-align: center;
+}
+.cm-speed-timer.cm-urgent { color: #E8725A; animation: cm-pulse 0.5s ease infinite; }
+.cm-speed-base {
+    font-size: 22px;
+    font-weight: 700;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #2A7F8E, #237080);
+    border-radius: 12px;
+    text-align: center;
+}
+.cm-speed-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 320px;
+}
+.cm-speed-option {
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #D4845A, #C07048);
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, opacity 0.2s;
+    -webkit-tap-highlight-color: transparent;
+}
+.cm-speed-option:active { transform: scale(0.96); }
+.cm-speed-option.cm-correct-flash {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+}
+.cm-speed-option.cm-wrong-flash {
+    background: linear-gradient(135deg, #A89BB5, #8B9E82);
+}
+
+/* --- Floating Particles (atmospheric) --- */
+.cm-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+.cm-particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: rgba(245,197,66,0.2);
+    border-radius: 50%;
+    animation: cm-drift 8s linear infinite;
+}
+@keyframes cm-drift {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-20px) translateX(20px); opacity: 0; }
+}
+
+/* --- Animations --- */
+@keyframes cm-fadeIn {
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes cm-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+@keyframes cm-cascadeGlow {
+    0% { opacity: 0.5; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.1); filter: brightness(1.3); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* --- Variant intro label --- */
+.cm-variant-label {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 12px;
+    font-size: 11px;
+    color: #C9A84C;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+/* --- Activity instructions (chapter intro + variant intro) --- */
+.cm-activity-instructions {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 10px;
+    padding: 14px 18px 16px;
+    margin: 8px 0 20px;
+    max-width: 360px;
+    text-align: left;
+    color: rgba(255,248,240,0.88);
+}
+.cm-activity-instructions-title {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #C9A84C;
+    margin-bottom: 8px;
+    text-align: center;
+}
+.cm-activity-instructions-list {
+    margin: 0;
+    padding-left: 22px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.cm-activity-instructions-list li {
+    margin-bottom: 4px;
+}
+.cm-activity-instructions-list li:last-child {
+    margin-bottom: 0;
+}
+.cm-activity-instructions-list b {
+    color: #F5C542;
+    font-weight: 600;
+}
+.cm-activity-instructions-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: rgba(255,248,240,0.6);
+    font-style: italic;
+}
+
+/* --- Variant intro screen --- */
+.cm-variant-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 16px 24px;
+    animation: cm-fadeIn 0.3s ease;
+}
+.cm-variant-intro-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #F5C542;
+    text-align: center;
+    margin: 4px 0 12px;
+    line-height: 1.3;
+}
+
+/* --- Responsive: Tablet/Desktop --- */
+@media (min-width: 768px) {
+    .cm-game { max-width: 680px; }
+    .cm-shelf-items { gap: 10px; }
+    .cm-ingredient { padding: 10px 18px; font-size: 16px; }
+    .cm-cauldron-wrap { width: 200px; height: 150px; }
+    .cm-intro-title { font-size: 28px; }
+}
+
+/* Potion Cabinet Expanded View */
+.cm-cabinet-expanded {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(61,43,31,0.95);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px;
+    overflow-y: auto;
+    animation: cm-fadeIn 0.3s ease;
+}
+.cm-cabinet-expanded-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #F5C542;
+    margin-bottom: 16px;
+}
+.cm-cabinet-expanded-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 24px;
+    background: none;
+    border: none;
+    color: #FFF8F0;
+    cursor: pointer;
+    min-height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cm-cabinet-potion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 6px;
+    background: rgba(255,248,240,0.06);
+    border-radius: 8px;
+    width: 100%;
+    max-width: 400px;
+}
+.cm-cabinet-potion-bottle {
+    width: 24px;
+    height: 34px;
+    flex-shrink: 0;
+}
+.cm-cabinet-potion-text {
+    text-align: left;
+}
+.cm-cabinet-potion-name {
+    font-size: 14px;
+    font-weight: 700;
+}
+.cm-cabinet-potion-example {
+    font-size: 12px;
+    color: rgba(255,248,240,0.5);
+    font-style: italic;
+    margin-top: 2px;
+}
+
+/* ==============================
+   WITCH CHARACTER (SVG)
+   ============================== */
+.cm-witch-area {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0;
+    padding: 4px 0;
+    position: relative;
+}
+.cm-witch-wrap {
+    width: 80px;
+    height: 120px;
+    position: relative;
+    flex-shrink: 0;
+}
+.cm-witch-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* --- Default face state: open eyes, smile mouth --- */
+.cm-w-eyes-open  { display: block; }
+.cm-w-eyes-happy { display: none; }
+.cm-w-eyes-blink { display: none; }
+.cm-w-mouth-smile { display: block; }
+.cm-w-mouth-grin  { display: none; }
+.cm-w-mouth-flat  { display: none; }
+.cm-w-sparkles    { opacity: 0; }
+
+/* === IDLE: gentle sway + periodic blink === */
+.cm-witch-idle .cm-witch-svg {
+    animation: cm-witchSway 3s ease-in-out infinite;
+}
+.cm-witch-idle .cm-w-eyes-open {
+    animation: cm-eyeBlink 4s ease infinite;
+}
+@keyframes cm-witchSway {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    50% { transform: translateX(2px) rotate(0.8deg); }
+}
+@keyframes cm-eyeBlink {
+    0%, 92%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.1); }
+}
+
+/* Idle arm sway */
+.cm-witch-idle .cm-w-arm-r {
+    transform-origin: 78px 88px;
+    animation: cm-armSway 3.5s ease-in-out infinite;
+}
+@keyframes cm-armSway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-3deg); }
+}
+
+/* === HAPPY: bounce + happy eyes + grin + sparkles + arm wave === */
+.cm-witch-happy .cm-witch-svg {
+    animation: cm-witchBounce 0.4s ease 3;
+}
+.cm-witch-happy .cm-w-eyes-open  { display: none; }
+.cm-witch-happy .cm-w-eyes-happy { display: block; }
+.cm-witch-happy .cm-w-mouth-smile { display: none; }
+.cm-witch-happy .cm-w-mouth-grin  { display: block; }
+.cm-witch-happy .cm-w-sparkles { opacity: 1; }
+.cm-witch-happy .cm-w-arm-r {
+    transform-origin: 78px 88px;
+    animation: cm-armWave 0.35s ease 3;
+}
+@keyframes cm-witchBounce {
+    0%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-8px); }
+}
+@keyframes cm-armWave {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-12deg); }
+}
+
+/* === EXCITED: bigger bounce + happy eyes + grin + bright sparkles + fast arm === */
+.cm-witch-excited .cm-witch-svg {
+    animation: cm-witchExcited 0.5s ease 4;
+}
+.cm-witch-excited .cm-w-eyes-open  { display: none; }
+.cm-witch-excited .cm-w-eyes-happy { display: block; }
+.cm-witch-excited .cm-w-mouth-smile { display: none; }
+.cm-witch-excited .cm-w-mouth-grin  { display: block; }
+.cm-witch-excited .cm-w-sparkles { opacity: 1; }
+.cm-witch-excited .cm-w-sparkles circle { animation: cm-sparkleFlash 0.3s ease infinite; }
+.cm-witch-excited .cm-w-arm-r {
+    transform-origin: 78px 88px;
+    animation: cm-armWave 0.25s ease infinite;
+}
+@keyframes cm-witchExcited {
+    0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+    25% { transform: translateY(-12px) scale(1.04) rotate(-2deg); }
+    75% { transform: translateY(-4px) scale(1.02) rotate(2deg); }
+}
+@keyframes cm-sparkleFlash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* === DISAPPOINTED: droop + flat mouth + droopy eyes + slow arm === */
+.cm-witch-disappointed .cm-witch-svg {
+    animation: cm-witchDroop 1.8s ease 1;
+}
+.cm-witch-disappointed .cm-w-mouth-smile { display: none; }
+.cm-witch-disappointed .cm-w-mouth-flat  { display: block; }
+.cm-witch-disappointed .cm-w-head {
+    transform-origin: 60px 60px;
+    animation: cm-headTilt 1.8s ease 1;
+}
+.cm-witch-disappointed .cm-w-eyes-open {
+    animation: cm-eyesDroop 1.8s ease 1;
+}
+.cm-witch-disappointed .cm-w-arm-r {
+    transform-origin: 78px 88px;
+    animation: cm-armDroop 1.8s ease 1;
+}
+@keyframes cm-witchDroop {
+    0% { transform: translateY(0); }
+    35% { transform: translateY(3px); }
+    100% { transform: translateY(0); }
+}
+@keyframes cm-headTilt {
+    0% { transform: rotate(0deg); }
+    35% { transform: rotate(3deg) translateY(2px); }
+    100% { transform: rotate(0deg); }
+}
+@keyframes cm-eyesDroop {
+    0% { transform: scaleY(1); }
+    30% { transform: scaleY(0.7); }
+    100% { transform: scaleY(1); }
+}
+@keyframes cm-armDroop {
+    0% { transform: rotate(0deg); }
+    35% { transform: rotate(8deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* === CELEBRATING: dance + happy eyes + grin + sparkles + arm party === */
+.cm-witch-celebrating .cm-witch-svg {
+    animation: cm-witchDance 0.6s ease infinite;
+}
+.cm-witch-celebrating .cm-w-eyes-open  { display: none; }
+.cm-witch-celebrating .cm-w-eyes-happy { display: block; }
+.cm-witch-celebrating .cm-w-mouth-smile { display: none; }
+.cm-witch-celebrating .cm-w-mouth-grin  { display: block; }
+.cm-witch-celebrating .cm-w-sparkles { opacity: 1; }
+.cm-witch-celebrating .cm-w-arm-r {
+    transform-origin: 78px 88px;
+    animation: cm-armWave 0.3s ease infinite;
+}
+.cm-witch-celebrating .cm-w-arm-l {
+    transform-origin: 42px 88px;
+    animation: cm-armWaveL 0.35s ease infinite;
+}
+@keyframes cm-witchDance {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(-3deg); }
+    75% { transform: translateY(-5px) rotate(3deg); }
+}
+@keyframes cm-armWaveL {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(8deg); }
+}
+
+/* Witch speech bubble */
+.cm-witch-speech {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(201,168,76,0.9);
+    color: #3D2B1F;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 10;
+}
+.cm-witch-speech.cm-show { opacity: 1; }
+.cm-witch-speech::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid rgba(201,168,76,0.9);
+}
+
+/* ==============================
+   JOKER BAR
+   ============================== */
+.cm-joker-bar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 6px 0;
+}
+.cm-joker-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 56px;
+    padding: 6px 8px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 10px;
+    background: rgba(201,168,76,0.08);
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.2s, background 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+}
+.cm-joker-btn:active { transform: scale(0.93); }
+.cm-joker-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+    transform: none;
+    border-color: rgba(255,248,240,0.1);
+    background: rgba(255,248,240,0.03);
+}
+.cm-joker-btn.cm-joker-used {
+    opacity: 0.25;
+    pointer-events: none;
+}
+.cm-joker-icon {
+    font-size: 20px;
+    line-height: 1;
+}
+.cm-joker-label {
+    font-size: 9px;
+    color: #C9A84C;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+}
+.cm-joker-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #F5C542;
+    color: #3D2B1F;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.cm-joker-flash {
+    animation: cm-jokerFlash 0.5s ease;
+}
+@keyframes cm-jokerFlash {
+    0% { box-shadow: 0 0 0 0 rgba(245,197,66,0.6); }
+    50% { box-shadow: 0 0 16px 4px rgba(245,197,66,0.4); }
+    100% { box-shadow: 0 0 0 0 rgba(245,197,66,0); }
+}
+
+/* Freeze joker active indicator */
+.cm-freeze-active {
+    border-color: #4A90D9;
+    box-shadow: 0 0 8px rgba(74,144,217,0.4);
+    animation: cm-freezePulse 1s ease infinite;
+}
+@keyframes cm-freezePulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(74,144,217,0.3); }
+    50% { box-shadow: 0 0 16px rgba(74,144,217,0.6); }
+}
+
+/* Eliminated partner styling */
+.cm-eliminated {
+    opacity: 0.15 !important;
+    pointer-events: none !important;
+    transform: scale(0.85);
+    filter: grayscale(1);
+    transition: opacity 0.4s, transform 0.4s, filter 0.4s;
+}
+
+/* ==============================
+   TR GLOSS BUTTON (REV-4)
+   ============================== */
+.cm-base { overflow: visible; }
+.cm-tr-button {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-height: 20px;
+    min-width: 24px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(201,168,76,0.5);
+    background: rgba(201,168,76,0.18);
+    color: #F5C542;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    line-height: 1;
+    z-index: 2;
+    transition: transform 0.12s, background 0.2s;
+}
+.cm-tr-button:active { transform: scale(0.9); }
+.cm-tr-button:hover { background: rgba(245,197,66,0.3); }
+.cm-tr-tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #3D2B1F;
+    color: #FFF8F0;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    max-width: 220px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    z-index: 20;
+    animation: cm-fadeIn 0.18s ease;
+}
+.cm-tr-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid #3D2B1F;
+}
+
+/* ==============================
+   CHAPTER BREW SUMMARY (REV-3 revised)
+   post-round list of potions the learner actually brewed
+   ============================== */
+.cm-brew-summary {
+    width: 100%;
+    max-width: 360px;
+    margin: 16px auto 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+}
+.cm-brew-summary-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,248,240,0.5);
+    text-align: center;
+    margin-bottom: 2px;
+}
+.cm-brew-summary-item {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-left-width: 4px;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+.cm-brew-summary-collocation {
+    font-size: 14px;
+    font-weight: 700;
+    color: #F5C542;
+    margin-bottom: 2px;
+}
+.cm-brew-summary-example {
+    font-size: 12px;
+    color: rgba(255,248,240,0.75);
+    font-style: italic;
+    line-height: 1.35;
+}
+.cm-brew-summary-example b {
+    color: #F5C542;
+    font-style: normal;
+}
+
+/* ==============================
+   CHAPTER SELECTOR (REV-6)
+   ============================== */
+.cm-selector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px 16px 32px;
+    animation: cm-fadeIn 0.4s ease;
+    flex: 1;
+}
+.cm-selector-sub {
+    font-size: 14px;
+    color: rgba(255,248,240,0.7);
+    margin: 4px 0 16px;
+    max-width: 340px;
+}
+.cm-selector-routes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 340px;
+    margin-bottom: 16px;
+}
+.cm-route-btn {
+    flex-direction: column;
+    gap: 2px;
+    min-height: 64px;
+    padding: 10px 20px;
+}
+.cm-route-sub {
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.8;
+}
+.cm-selector-picker {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 8px;
+    animation: cm-fadeIn 0.25s ease;
+}
+.cm-picker-instruction {
+    font-size: 13px;
+    color: rgba(255,248,240,0.75);
+    margin-bottom: 10px;
+}
+.cm-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+}
+.cm-picker-card {
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px;
+    background: rgba(201,168,76,0.08);
+    color: #FFF8F0;
+    padding: 10px;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s, background 0.2s, border-color 0.2s;
+}
+.cm-picker-card:active { transform: scale(0.97); }
+.cm-picker-card.cm-picker-selected {
+    border-color: #F5C542;
+    background: rgba(245,197,66,0.18);
+    box-shadow: 0 0 0 2px rgba(245,197,66,0.35);
+}
+.cm-picker-num {
+    font-size: 11px;
+    color: #C9A84C;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+.cm-picker-title {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* ==============================
+   PAUSE OVERLAY (REV-6)
+   ============================== */
+.cm-pause-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    cursor: pointer;
+    animation: cm-fadeIn 0.2s ease;
+}
+.cm-pause-card {
+    background: #3D2B1F;
+    border: 1px solid rgba(201,168,76,0.45);
+    border-radius: 12px;
+    padding: 28px 36px;
+    text-align: center;
+    color: #FFF8F0;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+}
+.cm-pause-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #F5C542;
+    margin-bottom: 6px;
+}
+.cm-pause-sub {
+    font-size: 14px;
+    color: rgba(255,248,240,0.7);
+}
+
+/* ==============================
+   REVIEW MODE (REV-6)
+   ============================== */
+.cm-review {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px 16px 32px;
+    flex: 1;
+    animation: cm-fadeIn 0.3s ease;
+}
+.cm-review-meta {
+    font-size: 12px;
+    color: #C9A84C;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+}
+.cm-review-card {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-left: 4px solid #F5C542;
+    border-radius: 10px;
+    padding: 20px 18px;
+    width: 100%;
+    max-width: 360px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+.cm-review-collocation {
+    font-size: 20px;
+    font-weight: 700;
+    color: #F5C542;
+    margin-bottom: 8px;
+}
+.cm-review-example {
+    font-size: 15px;
+    color: rgba(255,248,240,0.85);
+    font-style: italic;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+.cm-review-translation {
+    font-size: 14px;
+    color: rgba(255,248,240,0.65);
+    padding-top: 8px;
+    border-top: 1px dashed rgba(201,168,76,0.3);
+}
+.cm-review-nav {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 360px;
+    justify-content: space-between;
+}
+.cm-review-nav .cm-btn { flex: 1; min-height: 44px; font-size: 14px; padding: 8px 14px; }
+
+/* ==============================
+   TIME-BONUS INDICATOR (REV-7)
+   ============================== */
+.cm-time-bonus {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    min-width: 40px;
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.2s, transform 0.2s, background 0.3s, color 0.3s;
+    pointer-events: none;
+    letter-spacing: 0.5px;
+    z-index: 5;
+}
+.cm-time-bonus.cm-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.cm-time-bonus.cm-time-bonus-gold {
+    background: rgba(245,197,66,0.95);
+    color: #3D2B1F;
+    box-shadow: 0 0 10px rgba(245,197,66,0.4);
+    animation: cm-pulse 0.9s ease infinite;
+}
+.cm-time-bonus.cm-time-bonus-silver {
+    background: rgba(201,201,201,0.85);
+    color: #3D2B1F;
+}
+.cm-time-bonus.cm-time-bonus-grey {
+    background: rgba(160,160,160,0.6);
+    color: rgba(61,43,31,0.85);
+}
+.cm-cauldron-area { position: relative; }

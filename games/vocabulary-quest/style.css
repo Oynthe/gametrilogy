@@ -1,0 +1,1023 @@
+/* ============================================
+   Vocabulary Quest — Styles
+   Mobile-first, max 480px content width,
+   pure CSS animations, no external dependencies.
+   ============================================ */
+
+/* --- Reset & Base --- */
+.vq-game * { box-sizing: border-box; margin: 0; padding: 0; }
+
+.vq-game {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 12px 24px;
+    color: #2D2D2D;
+    min-height: 100vh;
+    min-height: 100dvh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* --- Hide shell placeholder content --- */
+.vq-active .game-placeholder { display: none !important; }
+.vq-active .game-header { display: none !important; }
+.vq-active .timer-bar-container { display: none !important; }
+.vq-active .game-area { padding: 0; }
+
+/* --- VQ Header Bar --- */
+.vq-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    background: #FFF8F0;
+    z-index: 50;
+    border-bottom: 2px solid rgba(0,0,0,0.06);
+}
+.vq-header-score {
+    font-weight: 700;
+    font-size: 16px;
+    color: #F5C542;
+}
+.vq-header-progress {
+    font-size: 13px;
+    color: #666;
+}
+.vq-header-streak {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+    font-size: 15px;
+    color: #E8725A;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.vq-header-streak.visible { opacity: 1; }
+.vq-header-streak .fire { font-size: 18px; }
+
+/* --- Elapsed Timer --- */
+.vq-elapsed {
+    font-size: 13px;
+    font-weight: 600;
+    color: #888;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.vq-elapsed-icon { font-size: 14px; }
+
+/* --- Screen Transitions --- */
+.vq-screen {
+    animation: vqFadeIn 0.3s ease-out;
+}
+@keyframes vqFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================
+   Town Map Screen — Realistic
+   ======================== */
+.vq-map-title {
+    text-align: center;
+    margin: 12px 0 2px;
+    font-size: 22px;
+    font-weight: 700;
+}
+.vq-map-subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 12px;
+}
+
+/* Map container — the "terrain" */
+.vq-map-container {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    /* terrain green gradient */
+    background:
+        radial-gradient(ellipse at 30% 20%, #d4edda 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, #d1ecf1 0%, transparent 40%),
+        radial-gradient(ellipse at 50% 90%, #e2e3e5 0%, transparent 50%),
+        linear-gradient(160deg, #c8e6c9 0%, #e8f5e9 30%, #f1f8e9 60%, #e0f2f1 100%);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.08), inset 0 0 40px rgba(0,0,0,0.03);
+    border: 2px solid rgba(0,0,0,0.06);
+}
+
+/* Subtle grid overlay for "map" look */
+.vq-map-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* SVG roads layer */
+.vq-map-roads {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+.vq-map-roads line {
+    stroke: #b0a07a;
+    stroke-width: 2.5;
+    stroke-dasharray: 6 4;
+    stroke-linecap: round;
+    opacity: 0.5;
+}
+
+/* Decorative trees */
+.vq-map-tree {
+    position: absolute;
+    z-index: 1;
+    font-size: 16px;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* Town name plate */
+.vq-map-town-label {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255,255,255,0.85);
+    padding: 3px 14px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #5d6d4e;
+    z-index: 5;
+    border: 1px solid rgba(0,0,0,0.08);
+    white-space: nowrap;
+}
+
+/* Compass box */
+.vq-map-compass-box {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    z-index: 5;
+    opacity: 0.35;
+    pointer-events: none;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: #5d6d4e;
+    line-height: 1.1;
+    border: 2px solid rgba(0,0,0,0.1);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.5);
+}
+
+/* Zone pin markers */
+.vq-map-pin {
+    position: absolute;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s;
+}
+.vq-map-pin:active { transform: translate(-50%, -50%) scale(0.93); }
+
+/* The building marker */
+.vq-map-pin-marker {
+    width: 56px;
+    height: 56px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    border: 3px solid #fff;
+    position: relative;
+    transition: box-shadow 0.3s;
+}
+.vq-map-pin:hover .vq-map-pin-marker {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.vq-map-pin-marker .pin-icon {
+    transform: rotate(45deg);
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* Unvisited glow */
+.vq-map-pin.unvisited .vq-map-pin-marker {
+    animation: vqPinPulse 2s ease-in-out infinite;
+}
+@keyframes vqPinPulse {
+    0%, 100% { box-shadow: 0 3px 10px rgba(0,0,0,0.2); }
+    50% { box-shadow: 0 3px 10px rgba(0,0,0,0.2), 0 0 18px currentColor; }
+}
+
+/* Completed zone — grayed out and locked */
+.vq-map-pin.completed {
+    pointer-events: none;
+    opacity: 0.55;
+}
+.vq-map-pin.completed .vq-map-pin-marker {
+    background: #9E9E9E !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    animation: none;
+}
+.vq-map-pin.completed .vq-map-pin-marker::after {
+    content: '\2713';
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    transform: rotate(45deg);
+    background: #4CAF50;
+    color: #fff;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+}
+.vq-map-pin.completed .vq-map-pin-label {
+    background: rgba(220,220,220,0.9);
+    color: #888;
+}
+.vq-map-pin.completed .vq-pin-name { color: #888; }
+
+/* Status badge on completed pins */
+.vq-pin-status-badge {
+    margin-top: 3px;
+    font-size: 9px;
+    font-weight: 700;
+    color: #4CAF50;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* Pin label */
+.vq-map-pin-label {
+    margin-top: 6px;
+    background: rgba(255,255,255,0.9);
+    padding: 4px 8px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    text-align: center;
+    line-height: 1.3;
+    border: 1px solid rgba(0,0,0,0.06);
+    width: max-content;
+    max-width: 140px;
+}
+.vq-pin-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: #333;
+}
+.vq-map-pin-guide {
+    font-size: 9px;
+    font-weight: 600;
+    color: #999;
+}
+
+/* Progress dots under pin label */
+.vq-pin-dots {
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+    margin-top: 3px;
+}
+.vq-pin-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.12);
+}
+.vq-pin-dot.learned { background: #4CAF50; }
+
+/* Map stats footer */
+.vq-map-stats {
+    display: flex;
+    gap: 8px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.vq-map-stat {
+    flex: 1;
+    text-align: center;
+    padding: 0 4px;
+}
+.vq-map-stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: #F5C542;
+}
+.vq-map-stat-label {
+    font-size: 10px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-top: 2px;
+    line-height: 1.2;
+}
+
+/* ========================
+   Zone Entry Screen
+   ======================== */
+.vq-zone-entry {
+    text-align: center;
+    padding: 40px 16px;
+}
+.vq-zone-entry-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.vq-guide-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    animation: vqBounceIn 0.5s ease-out;
+}
+@keyframes vqBounceIn {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+.vq-guide-speech {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin: 0 auto 28px;
+    max-width: 340px;
+    font-size: 15px;
+    line-height: 1.5;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    position: relative;
+}
+.vq-guide-speech::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 10px solid #fff;
+}
+.vq-guide-name {
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.vq-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px 32px;
+    border-radius: 14px;
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    min-height: 48px;
+    color: #2D2D2D;
+}
+.vq-btn:active { transform: scale(0.96); }
+.vq-btn-primary {
+    background: #F5C542;
+    box-shadow: 0 3px 12px rgba(245,197,66,0.35);
+}
+.vq-btn-secondary {
+    background: rgba(0,0,0,0.06);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 10px 20px;
+}
+
+/* ========================
+   Challenge Screens
+   ======================== */
+.vq-challenge {
+    padding: 8px 0 16px;
+}
+
+/* Zone color bar at top */
+.vq-challenge-zone-bar {
+    height: 4px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+}
+
+.vq-challenge-label {
+    font-size: 13px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.vq-challenge-prompt {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 14px;
+}
+
+/* The target word/definition card */
+.vq-challenge-word {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.3;
+}
+.vq-challenge-word.definition-style {
+    font-size: 17px;
+    font-weight: 500;
+    color: #444;
+}
+
+/* Multiple choice options */
+.vq-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.vq-option {
+    background: #fff;
+    border: 2px solid #E8E8E8;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    line-height: 1.4;
+}
+.vq-option:active { transform: scale(0.98); }
+.vq-option:hover { border-color: #ccc; }
+.vq-option.selected { border-color: #4A90D9; background: #EBF3FC; pointer-events: none; }
+.vq-option.correct {
+    border-color: #4CAF50;
+    background: #E8F5E9;
+    pointer-events: none;
+    animation: vqCorrectPulse 0.4s ease-out;
+}
+.vq-option.wrong {
+    border-color: #FF9800;
+    background: #FFF3E0;
+    pointer-events: none;
+    animation: vqWrongPulse 0.5s ease-out;
+}
+.vq-option.reveal {
+    border-color: #4CAF50;
+    background: #E8F5E9;
+    pointer-events: none;
+}
+
+@keyframes vqCorrectPulse {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+@keyframes vqWrongPulse {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.01); background: #FFE0B2; }
+    100% { transform: scale(1); }
+}
+
+/* Skip button */
+.vq-skip-btn {
+    display: block;
+    margin: 12px auto 0;
+    padding: 10px 18px;
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 13px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.vq-skip-btn:hover { color: #666; }
+
+/* ========================
+   Phrase Builder (Type 4)
+   ======================== */
+.vq-phrase-target {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    min-height: 52px;
+    padding: 14px;
+    background: #fff;
+    border-radius: 14px;
+    border: 2px dashed #ddd;
+    margin-bottom: 20px;
+}
+.vq-phrase-slot {
+    padding: 8px 14px;
+    background: #F5F5F5;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    min-width: 40px;
+    text-align: center;
+    color: #bbb;
+    border: 2px dashed #ddd;
+}
+.vq-phrase-slot.flexible {
+    border-color: #bbb;
+    border-style: dotted;
+}
+.vq-phrase-slot.filled {
+    background: #E8F5E9;
+    color: #2D2D2D;
+    border: 2px solid #4CAF50;
+}
+.vq-phrase-slot.wrong-slot {
+    border-color: #FF9800;
+    background: #FFF3E0;
+}
+
+.vq-phrase-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+.vq-phrase-word {
+    padding: 10px 18px;
+    background: #F5C542;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2D2D2D;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.2s;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+}
+.vq-phrase-word:active { transform: scale(0.95); }
+.vq-phrase-word.used {
+    opacity: 0.3;
+    pointer-events: none;
+    transform: scale(0.9);
+}
+
+/* ========================
+   Quick Recall (Type 5)
+   ======================== */
+.vq-quick-recall-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+.vq-quick-option {
+    background: #fff;
+    border: 2px solid #E8E8E8;
+    border-radius: 14px;
+    padding: 16px 12px;
+    font-size: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.3;
+}
+.vq-quick-option:active { transform: scale(0.97); }
+.vq-quick-option.correct {
+    border-color: #4CAF50;
+    background: #E8F5E9;
+    pointer-events: none;
+}
+.vq-quick-option.wrong {
+    border-color: #FF9800;
+    background: #FFF3E0;
+    pointer-events: none;
+}
+
+/* ========================
+   Timer Bar
+   ======================== */
+.vq-timer-container {
+    margin-bottom: 14px;
+}
+.vq-timer-bar {
+    height: 6px;
+    border-radius: 3px;
+    background: #EEEEEE;
+    overflow: hidden;
+}
+.vq-timer-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: #4CAF50;
+    transition: width 0.1s linear, background 0.3s;
+}
+.vq-timer-fill.warning { background: #FF9800; }
+.vq-timer-fill.danger { background: #E8725A; }
+
+/* ========================
+   Feedback Overlay
+   ======================== */
+.vq-feedback {
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 14px;
+    animation: vqFadeIn 0.25s ease-out;
+}
+.vq-feedback.correct-feedback {
+    background: #E8F5E9;
+    border: 2px solid #4CAF50;
+}
+.vq-feedback.wrong-feedback {
+    background: #FFF3E0;
+    border: 2px solid #FF9800;
+}
+.vq-feedback-message {
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+.vq-feedback.correct-feedback .vq-feedback-message { color: #2E7D32; }
+.vq-feedback.wrong-feedback .vq-feedback-message { color: #E65100; }
+
+.vq-feedback-correct-answer {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #333;
+}
+.vq-feedback-explanation {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+.vq-feedback-explanation b { color: #2D2D2D; }
+.vq-feedback-explanation i { color: #555; }
+.vq-feedback-example {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    background: rgba(0,0,0,0.03);
+    border-radius: 8px;
+    border-left: 3px solid rgba(0,0,0,0.08);
+}
+.vq-feedback-tip {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.4;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+}
+.vq-feedback-definition {
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 4px;
+}
+
+/* Points popup */
+.vq-points-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 32px;
+    font-weight: 800;
+    color: #F5C542;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    pointer-events: none;
+    animation: vqPointsFloat 0.8s ease-out forwards;
+    z-index: 100;
+}
+@keyframes vqPointsFloat {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+    30% { opacity: 1; transform: translate(-50%, -70%) scale(1.1); }
+    100% { opacity: 0; transform: translate(-50%, -120%) scale(0.8); }
+}
+
+/* Bonus popup */
+.vq-bonus-popup {
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 18px;
+    font-weight: 700;
+    color: #E8725A;
+    pointer-events: none;
+    animation: vqPointsFloat 1s ease-out forwards;
+    z-index: 101;
+}
+
+/* Learned badge */
+.vq-learned-badge {
+    display: inline-block;
+    background: #4CAF50;
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 8px;
+    animation: vqBounceIn 0.4s ease-out;
+}
+
+/* Next button after feedback */
+.vq-next-btn {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 14px;
+    background: #F5C542;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #2D2D2D;
+    transition: transform 0.15s;
+}
+.vq-next-btn:active { transform: scale(0.97); }
+
+/* ========================
+   Zone Complete Screen
+   ======================== */
+.vq-zone-complete {
+    text-align: center;
+    padding: 30px 16px;
+}
+.vq-zone-complete-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+.vq-zone-complete-subtitle {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 24px;
+}
+
+.vq-zone-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+.vq-zone-stat {
+    background: #fff;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.vq-zone-stat-value {
+    font-size: 28px;
+    font-weight: 700;
+}
+.vq-zone-stat-label {
+    font-size: 12px;
+    color: #999;
+    margin-top: 2px;
+}
+
+/* ========================
+   End Game / Impact Report
+   ======================== */
+.vq-end-screen {
+    text-align: center;
+    padding: 24px 12px;
+}
+.vq-end-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.vq-end-subtitle {
+    font-size: 15px;
+    color: #777;
+    margin-bottom: 24px;
+}
+.vq-end-rank {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.vq-end-stars {
+    font-size: 28px;
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+}
+
+.vq-impact-report {
+    background: #fff;
+    border-radius: 18px;
+    padding: 24px 18px;
+    margin-bottom: 24px;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.08);
+}
+.vq-impact-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #F5C542;
+}
+.vq-impact-items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    text-align: center;
+}
+.vq-impact-item-icon {
+    font-size: 32px;
+    margin-bottom: 4px;
+}
+.vq-impact-item-value {
+    font-size: 22px;
+    font-weight: 700;
+}
+.vq-impact-item-label {
+    font-size: 12px;
+    color: #888;
+}
+
+.vq-end-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.vq-end-stat {
+    text-align: center;
+    min-width: 70px;
+}
+.vq-end-stat-value {
+    font-size: 24px;
+    font-weight: 700;
+}
+.vq-end-stat-label {
+    font-size: 11px;
+    color: #999;
+    text-transform: uppercase;
+}
+
+/* ========================
+   Confetti Animation
+   ======================== */
+.vq-confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 200;
+    overflow: hidden;
+}
+.vq-confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    animation: vqConfettiFall linear forwards;
+}
+@keyframes vqConfettiFall {
+    0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ========================
+   Map Back Button
+   ======================== */
+.vq-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 14px;
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+.vq-back-btn:hover { color: #555; }
+
+/* ========================
+   Sound Toggle
+   ======================== */
+.vq-sound-toggle {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
+.vq-sound-toggle:hover { opacity: 1; }
+
+/* ========================
+   Progress Ring (on map)
+   ======================== */
+.vq-progress-ring {
+    width: 36px;
+    height: 36px;
+    margin: 6px auto 0;
+}
+.vq-progress-ring circle {
+    fill: none;
+    stroke-width: 3;
+}
+.vq-progress-ring .bg { stroke: rgba(255,255,255,0.25); }
+.vq-progress-ring .fg {
+    stroke: #fff;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.5s ease;
+    transform: rotate(-90deg);
+    transform-origin: center;
+}
+
+/* ========================
+   Responsive Tweaks
+   ======================== */
+@media (max-width: 360px) {
+    .vq-challenge-word { font-size: 19px; padding: 16px; }
+    .vq-option { font-size: 15px; padding: 12px 14px; }
+    .vq-map-container { height: 340px; }
+    .vq-map-title { font-size: 20px; }
+    .vq-map-pin-label { max-width: 120px; }
+    .vq-pin-name { font-size: 10px; }
+    .vq-map-stat-label { font-size: 9px; }
+    .vq-map-stat-value { font-size: 20px; }
+}
+
+@media (min-width: 481px) {
+    .vq-game { padding: 0 20px 32px; }
+}

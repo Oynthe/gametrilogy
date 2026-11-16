@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Admin Demo</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+    <header class="admin-topbar">
+        <div class="topbar-left">
+            <div class="topbar-logo">G</div>
+            <span class="topbar-title">Admin Demo</span>
+        </div>
+        <div class="topbar-right">
+            <a href="../index.html" class="btn btn-sm btn-secondary">&larr; Demo home</a>
+            <div class="topbar-avatar">A</div>
+            <span class="topbar-user">Admin</span>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="section-label">Launch a game</div>
+        <div class="game-grid">
+            <div class="game-card" style="animation-delay:0s" onclick="window.location='lobby.html?game=collocation-match'">
+                <button class="game-card-play" title="Launch game">&#9654;</button>
+                <div class="game-card-icon purple">
+                    <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <div class="game-card-title">The Word Alchemist</div>
+                <div class="game-card-desc">Brew collocations in a magical workshop — match word ingredients to create potions.</div>
+                <div class="game-card-meta">
+                    <span class="badge badge-type-collocation_match">Collocation Match</span>
+                    <span class="game-card-sessions">17 sessions</span>
+                </div>
+            </div>
+
+            <div class="game-card" style="animation-delay:0.08s" onclick="window.location='lobby.html?game=vocabulary-quest'">
+                <button class="game-card-play" title="Launch game">&#9654;</button>
+                <div class="game-card-icon purple">
+                    <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="game-card-title">Vocabulary Quest</div>
+                <div class="game-card-desc">Narrative spaced-retrieval across four community zones. Learn words by helping rebuild a town.</div>
+                <div class="game-card-meta">
+                    <span class="badge badge-type-spaced_retrieval">Spaced Retrieval</span>
+                    <span class="game-card-sessions">22 sessions</span>
+                </div>
+            </div>
+
+            <div class="game-card" style="animation-delay:0.16s" onclick="window.location='lobby.html?game=word-hunt'">
+                <button class="game-card-play" title="Launch game">&#9654;</button>
+                <div class="game-card-icon teal">
+                    <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </div>
+                <div class="game-card-title">Word Hunt</div>
+                <div class="game-card-desc">Field expedition: read passages, hunt target words, work in teams across four research sites.</div>
+                <div class="game-card-meta">
+                    <span class="badge badge-type-word_hunt">Word Hunt</span>
+                    <span class="game-card-sessions">11 sessions</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-strip">
+            <div class="metric-card" style="animation-delay:0s">
+                <div class="metric-value">3</div>
+                <div class="metric-label">Games created</div>
+            </div>
+            <div class="metric-card" style="animation-delay:0.08s">
+                <div class="metric-value">50</div>
+                <div class="metric-label">Sessions played</div>
+            </div>
+            <div class="metric-card" style="animation-delay:0.16s">
+                <div class="metric-value">412</div>
+                <div class="metric-label">Total players</div>
+            </div>
+            <div class="metric-card" style="animation-delay:0.24s">
+                <div class="metric-value">1,840</div>
+                <div class="metric-label">Avg score</div>
+            </div>
+        </div>
+
+        <div class="history-zone">
+            <div class="section-label">Session history</div>
+            <div class="card" style="padding:0;overflow:hidden">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Game</th>
+                                <th>Code</th>
+                                <th>Players</th>
+                                <th>Avg Score</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="history-row" style="animation-delay:0s" onclick="window.location='results.html'">
+                                <td>
+                                    <span class="game-dot purple"></span>
+                                    <span class="history-game-name">The Word Alchemist</span><br>
+                                    <span class="history-game-type">Collocation Match</span>
+                                </td>
+                                <td><code class="session-code">7K3M2A</code></td>
+                                <td>24</td>
+                                <td>2,140</td>
+                                <td><span class="badge badge-finished">Finished</span></td>
+                            </tr>
+                            <tr class="history-row" style="animation-delay:0.06s;opacity:1" onclick="window.location='live.html'">
+                                <td>
+                                    <span class="game-dot teal"></span>
+                                    <span class="history-game-name">Word Hunt</span><br>
+                                    <span class="history-game-type">Word Hunt</span>
+                                </td>
+                                <td><code class="session-code">9X4N8B</code></td>
+                                <td>18</td>
+                                <td>—</td>
+                                <td><span class="badge badge-live">Live</span></td>
+                            </tr>
+                            <tr class="history-row" style="animation-delay:0.12s;opacity:1" onclick="window.location='lobby.html?game=vocabulary-quest'">
+                                <td>
+                                    <span class="game-dot purple"></span>
+                                    <span class="history-game-name">Vocabulary Quest</span><br>
+                                    <span class="history-game-type">Spaced Retrieval</span>
+                                </td>
+                                <td><code class="session-code">DEMO01</code></td>
+                                <td>6</td>
+                                <td>—</td>
+                                <td><span class="badge badge-lobby">Lobby</span></td>
+                            </tr>
+                            <tr class="history-row" style="animation-delay:0.18s;opacity:0.45" onclick="window.location='results.html'">
+                                <td>
+                                    <span class="game-dot purple"></span>
+                                    <span class="history-game-name">Vocabulary Quest</span><br>
+                                    <span class="history-game-type">Spaced Retrieval</span>
+                                </td>
+                                <td><code class="session-code">2H8P1L</code></td>
+                                <td>27</td>
+                                <td>1,985</td>
+                                <td><span class="badge badge-finished">Finished</span></td>
+                            </tr>
+                            <tr class="history-row" style="animation-delay:0.24s;opacity:0.3" onclick="window.location='results.html'">
+                                <td>
+                                    <span class="game-dot teal"></span>
+                                    <span class="history-game-name">Word Hunt</span><br>
+                                    <span class="history-game-type">Word Hunt</span>
+                                </td>
+                                <td><code class="session-code">5B1K9R</code></td>
+                                <td>22</td>
+                                <td>1,720</td>
+                                <td><span class="badge badge-finished">Finished</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

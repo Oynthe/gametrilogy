@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results — Admin Demo</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+    <header class="admin-topbar">
+        <div class="topbar-left">
+            <div class="topbar-logo">G</div>
+            <span class="topbar-title">Admin Demo</span>
+        </div>
+        <div class="topbar-right"></div>
+    </header>
+
+    <main class="admin-main">
+        <div class="results-page">
+            <div class="results-topbar">
+                <div class="results-topbar-left">
+                    <a href="index.html">&larr; Back to dashboard</a>
+                </div>
+                <div class="results-topbar-right">
+                    <a href="../index.html" class="btn btn-sm btn-secondary">Demo home</a>
+                </div>
+            </div>
+
+            <div class="results-hero">
+                <div class="confetti-particle" style="background:#7B5EA7;left:10%;top:5px;animation-duration:2.2s;animation-delay:0s"></div>
+                <div class="confetti-particle" style="background:#2A7F8E;left:24%;top:7px;animation-duration:2.32s;animation-delay:0.15s"></div>
+                <div class="confetti-particle" style="background:#EF9F27;left:38%;top:3px;animation-duration:2.44s;animation-delay:0.3s"></div>
+                <div class="confetti-particle" style="background:#E8725A;left:52%;top:9px;animation-duration:2.56s;animation-delay:0.45s"></div>
+                <div class="confetti-particle" style="background:#4A90D9;left:66%;top:2px;animation-duration:2.68s;animation-delay:0.6s"></div>
+                <div class="confetti-particle" style="background:#10b981;left:80%;top:6px;animation-duration:2.8s;animation-delay:0.75s"></div>
+
+                <div class="results-hero-header">
+                    <div>
+                        <div class="results-hero-title">The Word Alchemist</div>
+                    </div>
+                    <div class="results-hero-meta">
+                        <span class="badge badge-finished">Finished</span>
+                        <code class="session-code">7K3M2A</code>
+                    </div>
+                </div>
+
+                <div class="podium">
+                    <div class="podium-position" style="animation-delay:0.1s">
+                        <div class="podium-avatar second">BN</div>
+                        <div class="podium-name">Ben</div>
+                        <div class="podium-score">2,310 pts</div>
+                        <div class="podium-bar silver">2</div>
+                    </div>
+                    <div class="podium-position" style="animation-delay:0.3s">
+                        <div class="podium-avatar first">
+                            <span class="podium-star" role="img" aria-label="Winner star">&#11088;</span>
+                            AD
+                        </div>
+                        <div class="podium-name">Ada</div>
+                        <div class="podium-score">2,640 pts</div>
+                        <div class="podium-bar gold">1</div>
+                    </div>
+                    <div class="podium-position" style="animation-delay:0.5s">
+                        <div class="podium-avatar third">CL</div>
+                        <div class="podium-name">Cleo</div>
+                        <div class="podium-score">1,980 pts</div>
+                        <div class="podium-bar bronze">3</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-stats">
+                <div class="metric-card" style="animation-delay:0.1s">
+                    <div class="metric-value">7</div>
+                    <div class="metric-label">Players</div>
+                </div>
+                <div class="metric-card" style="animation-delay:0.2s">
+                    <div class="metric-value purple">1,840</div>
+                    <div class="metric-label">Avg score</div>
+                </div>
+                <div class="metric-card" style="animation-delay:0.3s">
+                    <div class="metric-value teal">82%</div>
+                    <div class="metric-label">Avg accuracy</div>
+                </div>
+                <div class="metric-card" style="animation-delay:0.4s">
+                    <div class="metric-value amber">9m 12s</div>
+                    <div class="metric-label">Avg time</div>
+                </div>
+            </div>
+
+            <div class="leaderboard-card">
+                <h2>Final Leaderboard</h2>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Player</th>
+                                <th>Score</th>
+                                <th>Correct</th>
+                                <th>Wrong</th>
+                                <th>Accuracy</th>
+                                <th>Best Streak</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lbBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+    const rows = [
+        { rank:1, name:'Ada',  score:2640, correct:27, wrong:3, acc:90, streak:7, time:498 },
+        { rank:2, name:'Ben',  score:2310, correct:25, wrong:5, acc:83, streak:5, time:531 },
+        { rank:3, name:'Cleo', score:1980, correct:24, wrong:6, acc:80, streak:4, time:572 },
+        { rank:4, name:'Dara', score:1810, correct:22, wrong:8, acc:73, streak:3, time:549 },
+        { rank:5, name:'Eli',  score:1640, correct:21, wrong:9, acc:70, streak:3, time:602 },
+        { rank:6, name:'Faye', score:1420, correct:19, wrong:11, acc:63, streak:2, time:587 },
+        { rank:7, name:'Gus',  score:1080, correct:16, wrong:14, acc:53, streak:2, time:619 }
+    ];
+    const colors = ['#EEEDFE','#E1F5EE','#FAEEDA','#FAECE7','#E6F1FB','#FFEEF8','#E8F0FF'];
+    const textColors = ['#534AB7','#0F6E56','#854F0B','#993C1D','#1A5FA0','#9D2A6E','#1E3A8A'];
+    const initials = n => n.slice(0, 2).toUpperCase();
+
+    const body = document.getElementById('lbBody');
+    rows.forEach((p, i) => {
+        const rankClass = p.rank === 1 ? 'gold' : p.rank === 2 ? 'silver' : p.rank === 3 ? 'bronze' : 'neutral';
+        const scoreClass = p.rank === 1 ? 'score-1' : p.rank === 2 ? 'score-2' : p.rank === 3 ? 'score-3' : 'score-default';
+        const tr = document.createElement('tr');
+        tr.className = 'leaderboard-row';
+        tr.style.animationDelay = (i * 0.05) + 's';
+        tr.innerHTML =
+            '<td><span class="rank-badge ' + rankClass + '">' + p.rank + '</span></td>' +
+            '<td><div class="player-cell"><div class="player-avatar-sm" style="background:' + colors[i] + ';color:' + textColors[i] + '">' + initials(p.name) + '</div>' + p.name + '</div></td>' +
+            '<td class="' + scoreClass + '">' + p.score + '</td>' +
+            '<td class="correct-val">' + p.correct + '</td>' +
+            '<td class="wrong-val">' + p.wrong + '</td>' +
+            '<td class="accuracy-cell">' + p.acc + '%' +
+                '<div class="accuracy-bar"><div class="accuracy-bar-fill ' + rankClass + '" style="width:' + p.acc + '%"></div></div>' +
+            '</td>' +
+            '<td>' + (p.rank <= 3 ? '<span class="streak-star">&#9733;</span>' : '') + p.streak + '</td>' +
+            '<td style="color:var(--text-secondary)">' + Math.floor(p.time/60) + 'm ' + (p.time % 60) + 's</td>';
+        body.appendChild(tr);
+    });
+    </script>
+</body>
+</html>

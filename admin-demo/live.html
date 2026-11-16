@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Monitor — Admin Demo</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link rel="stylesheet" href="live.css">
+</head>
+<body>
+
+<div class="bg-canvas"></div>
+<div class="particles" id="particles"></div>
+
+<div class="monitor-app">
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span class="game-title">The Word Alchemist</span>
+            <span class="live-badge"><span class="live-dot"></span> LIVE</span>
+            <span class="session-code">DEMO01</span>
+        </div>
+        <div class="top-bar-right">
+            <span class="game-clock" id="gameClock">00:00</span>
+            <a href="index.html" class="admin-back">Dashboard</a>
+            <button class="end-btn" onclick="window.location='results.html'">End Game</button>
+        </div>
+    </div>
+
+    <div class="stats-row" aria-live="polite">
+        <div class="stat-box">
+            <span class="stat-icon">&#128101;</span>
+            <div class="stat-value accent" id="totalPlayers">7</div>
+            <div class="stat-label">Players</div>
+        </div>
+        <div class="stat-box">
+            <span class="stat-icon">&#127937;</span>
+            <div class="stat-value green" id="finishedCount">0</div>
+            <div class="stat-label">Finished</div>
+        </div>
+        <div class="stat-box">
+            <span class="stat-icon">&#128202;</span>
+            <div class="stat-value purple" id="avgScore">0</div>
+            <div class="stat-label">Avg Score</div>
+        </div>
+        <div class="stat-box">
+            <span class="stat-icon">&#128293;</span>
+            <div class="stat-value orange" id="topStreak">0</div>
+            <div class="stat-label">Top Streak</div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-label">
+                <span>Completion</span>
+                <span id="completionPct">0%</span>
+            </div>
+            <div class="progress-bar-outer">
+                <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-area">
+        <div class="podium-section">
+            <div class="podium-title">Top Players</div>
+            <div class="podium-cards" id="podiumCards"></div>
+        </div>
+
+        <div class="leaderboard-section">
+            <div class="leaderboard-header">
+                <span class="leaderboard-title">Leaderboard</span>
+            </div>
+            <div class="lb-head">
+                <span>#</span>
+                <span>Player</span>
+                <span>Score</span>
+                <span>Progress</span>
+                <span>Correct</span>
+                <span>Accuracy</span>
+                <span>Streak</span>
+            </div>
+            <div class="leaderboard-scroll" id="leaderboardBody"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 50; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (8 + Math.random() * 14) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        const size = 3 + Math.random() * 4;
+        p.style.width = p.style.height = size + 'px';
+        container.appendChild(p);
+    }
+})();
+
+const players = [
+    { name: 'Ada',  score: 0, correct: 0, wrong: 0, streak: 0, progress: 0, done: false },
+    { name: 'Ben',  score: 0, correct: 0, wrong: 0, streak: 0, progress: 0, done: false },
+    { name: 'Cleo', score: 0, correct: 0, wrong: 0, streak: 0, progress: 0, done: false },
+    { name: 'Dara', score: 0, correct: 0, wrong: 0, streak: 0, progress: 0, done: false },
+    { name: 'Eli',  score: 0, correct: 0, wrong: 0, streak: 0, progress: 0, done: false },
+    { name: 'Faye', score: 0, correct: 0, wrong: 0, streak: 0, progress: 0, done: false },
+    { name: 'Gus',  score: 0, correct: 0, wrong: 0, streak: 0, progress: 0, done: false }
+];
+const colors = ['#EEEDFE','#E1F5EE','#FAEEDA','#FAECE7','#E6F1FB','#FFEEF8','#E8F0FF'];
+const textColors = ['#534AB7','#0F6E56','#854F0B','#993C1D','#1A5FA0','#9D2A6E','#1E3A8A'];
+const TOTAL_Q = 30;
+const startTime = Date.now();
+
+function initials(name) {
+    const parts = name.trim().split(/\s+/);
+    return (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+}
+
+function render() {
+    const lb = document.getElementById('leaderboardBody');
+    const podium = document.getElementById('podiumCards');
+    const sorted = players.slice().sort((a, b) => b.score - a.score);
+    lb.innerHTML = '';
+    sorted.forEach((p, i) => {
+        const ci = i % colors.length;
+        const acc = (p.correct + p.wrong) > 0 ? Math.round(100 * p.correct / (p.correct + p.wrong)) : 0;
+        const row = document.createElement('div');
+        row.className = 'lb-row' + (i === 0 ? ' lb-rank-1' : i === 1 ? ' lb-rank-2' : i === 2 ? ' lb-rank-3' : '');
+        row.innerHTML =
+            '<span class="lb-rank">' + (i + 1) + '</span>' +
+            '<span class="lb-name"><span class="lb-avatar" style="background:' + colors[ci] + ';color:' + textColors[ci] + '">' + initials(p.name) + '</span>' + p.name + '</span>' +
+            '<span class="lb-score">' + p.score + '</span>' +
+            '<span class="lb-progress-cell"><div class="lb-mini-bar"><div class="lb-mini-fill" style="width:' + Math.round(100 * p.progress / TOTAL_Q) + '%;background:#7B5EA7"></div></div>' + p.progress + '/' + TOTAL_Q + '</span>' +
+            '<span class="lb-correct">' + p.correct + '</span>' +
+            '<span class="lb-accuracy">' + acc + '%</span>' +
+            '<span class="lb-streak">' + (p.streak > 0 ? '\u{1F525} ' + p.streak : '') + '</span>';
+        lb.appendChild(row);
+    });
+
+    podium.innerHTML = '';
+    sorted.slice(0, 3).forEach((p, i) => {
+        const ci = i;
+        const card = document.createElement('div');
+        card.className = 'podium-card rank-' + (i + 1);
+        card.innerHTML =
+            '<div class="podium-rank">' + (i + 1) + '</div>' +
+            '<div class="podium-avatar-big" style="background:' + colors[ci] + ';color:' + textColors[ci] + '">' + initials(p.name) + '</div>' +
+            '<div class="podium-name">' + p.name + '</div>' +
+            '<div class="podium-score">' + p.score + '</div>';
+        podium.appendChild(card);
+    });
+
+    let finished = players.filter(p => p.done).length;
+    let avgScore = Math.round(players.reduce((s, p) => s + p.score, 0) / players.length);
+    let topStreak = Math.max.apply(null, players.map(p => p.streak));
+    let progressSum = players.reduce((s, p) => s + p.progress, 0);
+    let completionPct = Math.round(100 * progressSum / (players.length * TOTAL_Q));
+    document.getElementById('finishedCount').textContent = finished;
+    document.getElementById('avgScore').textContent = avgScore;
+    document.getElementById('topStreak').textContent = topStreak;
+    document.getElementById('completionPct').textContent = completionPct + '%';
+    document.getElementById('progressBar').style.width = completionPct + '%';
+}
+
+function clock() {
+    const s = Math.floor((Date.now() - startTime) / 1000);
+    const m = Math.floor(s / 60);
+    document.getElementById('gameClock').textContent =
+        String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+
+setInterval(() => {
+    players.forEach(p => {
+        if (p.done) return;
+        if (Math.random() < 0.4 && p.progress < TOTAL_Q) {
+            const correct = Math.random() < 0.75;
+            if (correct) {
+                const pts = [30, 60, 100][Math.floor(Math.random() * 3)];
+                p.score += pts;
+                p.correct++;
+                p.streak++;
+            } else {
+                p.wrong++;
+                p.streak = 0;
+            }
+            p.progress++;
+            if (p.progress >= TOTAL_Q) p.done = true;
+        }
+    });
+    render();
+}, 900);
+
+setInterval(clock, 1000);
+render();
+clock();
+</script>
+
+</body>
+</html>

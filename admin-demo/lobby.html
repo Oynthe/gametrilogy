@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lobby — Admin Demo</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+    <header class="admin-topbar">
+        <div class="topbar-left">
+            <div class="topbar-logo">G</div>
+            <span class="topbar-title">Admin Demo</span>
+        </div>
+        <div class="topbar-right lobby-topbar-actions">
+            <span class="badge badge-type-collocation_match" id="gameBadge">The Word Alchemist</span>
+            <a href="index.html" class="btn btn-sm btn-cancel">Cancel session</a>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <div class="lobby-page">
+            <div class="card join-zone">
+                <div class="join-url-line">Join at <span id="joinUrl">demo.example.com/play</span></div>
+                <div class="join-content">
+                    <div class="qr-container" id="qrcode"></div>
+                    <div class="code-zone">
+                        <div class="code-label">Game code</div>
+                        <div class="code-tiles" id="codeTiles"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lobby-columns">
+                <div class="card">
+                    <div class="player-card-header">
+                        <h2>Players in lobby</h2>
+                        <span class="player-count-num" id="playerCount">0</span>
+                    </div>
+                    <div class="waiting-text" id="waitingText">
+                        Players joining<span class="waiting-dots"><span>.</span><span>.</span><span>.</span></span>
+                    </div>
+                    <div class="player-chips" id="playerList"></div>
+                </div>
+
+                <div class="card start-panel">
+                    <div class="start-status" id="startStatus">Waiting for players&hellip;</div>
+                    <button id="startBtn" class="btn-start-game disabled" disabled onclick="window.location='live.html'">Start Game</button>
+                    <div class="start-hint">Game will begin immediately for all players</div>
+                </div>
+            </div>
+
+            <div class="game-info-bar">
+                <span>Game: <span id="gameTitle">The Word Alchemist</span></span>
+                <span class="divider"></span>
+                <span>Code: DEMO01</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="../assets/js/qrcode.min.js"></script>
+    <script>
+    (function() {
+        const params = new URLSearchParams(window.location.search);
+        const game = params.get('game') || 'collocation-match';
+        const titles = {
+            'collocation-match': { title: 'The Word Alchemist', badge: 'collocation_match', target: '../games/collocation-match/index.html' },
+            'vocabulary-quest':  { title: 'Vocabulary Quest',  badge: 'spaced_retrieval',  target: '../games/vocabulary-quest/index.html' },
+            'word-hunt':         { title: 'Word Hunt',          badge: 'word_hunt',          target: '../games/word-hunt/index.html' }
+        };
+        const info = titles[game] || titles['collocation-match'];
+        document.getElementById('gameTitle').textContent = info.title;
+        const badge = document.getElementById('gameBadge');
+        badge.textContent = info.title;
+        badge.className = 'badge badge-type-' + info.badge;
+
+        const tiles = document.getElementById('codeTiles');
+        'DEMO01'.split('').forEach((ch, i) => {
+            const t = document.createElement('div');
+            t.className = 'code-tile';
+            t.style.animationDelay = (i * 0.06) + 's';
+            t.textContent = ch;
+            tiles.appendChild(t);
+        });
+
+        new QRCode(document.getElementById('qrcode'), {
+            text: window.location.origin + window.location.pathname.replace(/lobby\.html.*/, '') + info.target.replace('../', ''),
+            width: 180, height: 180
+        });
+
+        const names = ['Ada','Ben','Cleo','Dara','Eli','Faye','Gus','Hana','Ivo','Jaz','Kai','Lia'];
+        const colors = ['color-0','color-1','color-2','color-3','color-4'];
+        const list = document.getElementById('playerList');
+        const count = document.getElementById('playerCount');
+        const startStatus = document.getElementById('startStatus');
+        const startBtn = document.getElementById('startBtn');
+        let joined = 0;
+        const joinNext = () => {
+            if (joined >= 7) {
+                startStatus.textContent = '7 players ready';
+                startBtn.classList.remove('disabled');
+                startBtn.disabled = false;
+                return;
+            }
+            const chip = document.createElement('div');
+            chip.className = 'player-chip ' + colors[joined % colors.length];
+            chip.style.animationDelay = '0s';
+            chip.innerHTML = '<span class="player-chip-dot"></span>' + names[joined];
+            list.appendChild(chip);
+            joined++;
+            count.textContent = joined;
+            if (joined >= 2) {
+                startStatus.textContent = joined + ' players ready';
+                startBtn.classList.remove('disabled');
+                startBtn.disabled = false;
+            }
+            setTimeout(joinNext, 700 + Math.random() * 800);
+        };
+        setTimeout(joinNext, 600);
+    })();
+    </script>
+</body>
+</html>
