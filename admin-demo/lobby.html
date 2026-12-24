@@ -84,7 +84,7 @@
         });
 
         new QRCode(document.getElementById('qrcode'), {
-            text: window.location.origin + window.location.pathname.replace(/lobby\.html.*/, '') + info.target.replace('../', ''),
+            text: new URL(info.target, window.location.href).href,
             width: 180, height: 180
         });
 

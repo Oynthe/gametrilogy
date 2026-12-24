@@ -27,9 +27,10 @@ This repository is a plain static demo of the three games and of the teacher-fac
 
 1. **Config inlined.** The `config_json` blob from the production database is shipped as `window.GAME_CONFIG = {...}` in `config.js`, loaded before `engine.js`.
 2. **No backend.** A `window.fetch` wrapper installed at the top of each game's `index.html` short-circuits any URL matching `/api/` and returns a 200/`{success:true}` response. The original code paths that depended on the backend (score sync, session-status polling, heartbeats, leaderboards, team coordination) reach the same DOM-level outcomes they would for a solo player with no live feedback from peers.
-3. **Multiplayer stripped.** Word Hunt's team/paired features observe the stubbed `/api/team.php` response and degrade to solo mode — no team avatars, no shared jokers, no NATO team names. Engine logic is unchanged.
+3. **Multiplayer stripped.** Word Hunt's team/paired features observe the stubbed `/api/team.php` response and degrade to solo mode — no team avatars, no shared jokers, no NATO team names. Engine logic is unchanged. *Update, 24 December 2026:* the stub now returns a team with one member ("Demo"), because the game otherwise waited for a team for ever; the team badge and one avatar are therefore visible.
 4. **Finish-and-redirect rewired.** Each game's "Finish" action originally posted to `/api/answers.php?action=finish` and redirected to an external survey form. The patched `finishAndRedirect` (or the equivalent click handler in Vocabulary Quest) now navigates to `../../index.html`.
 5. **Globals.** Each `index.html` defines the same globals the original PHP shell did (`SESSION_ID`, `SESSION_CODE`, `BASE_URL`, `GAME_TYPE`, `playerId`, `nickname`, `TOTAL_QUESTIONS`) plus no-op stubs for `submitAnswer`, `finishGame`, `updateUI`. These keep `ui.js` working without any other patches.
+6. **Word Hunt in wide windows** (added 24 December 2026). From 1,040 px the joker panel covered the Continue button of the passages. A style rule in `games/word-hunt/index.html` places the panel below the passage; `style.css` is unchanged.
 
 ## Conversion rules applied to the admin demo
 

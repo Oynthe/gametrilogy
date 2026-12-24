@@ -6,6 +6,12 @@
     <title>Word Hunt</title>
     <link rel="stylesheet" href="../../assets/css/student.css">
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Demo copy: in wide windows the joker panel covered the Continue button of the passages. */
+        @media (min-width: 1040px) {
+            .wh-screen-spine .wh-joker-bar { position: static; grid-column: 1 / -1; max-width: none; box-shadow: none; }
+        }
+    </style>
 </head>
 <body class="student-body game-body">
     <header class="game-header">
